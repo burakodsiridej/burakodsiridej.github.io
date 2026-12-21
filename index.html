@@ -4,413 +4,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BURAKOD — Artist Portfolio. A collection of paintings, emotions and imagined worlds.">
 <title>BURAKOD — Artist Portfolio</title>
+<meta name="description" content="BURAKOD — Fine art and imagination.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap');
-
 :root {
-  --bg: #f7f5ef;
-  --text: #292820;
-  --muted: #858176;
-  --line: #dedbd2;
+  --ivory: #f8f6f0;
+  --ink: #292720;
+  --muted: #827e73;
+  --line: #e5e0d6;
 }
-
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Cormorant Garamond', serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 300;
 }
-
-a { color: inherit; text-decoration: none; }
-
 header {
-  max-width: 1440px;
-  margin: auto;
-  padding: 28px 6%;
+  padding: 28px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
-
 .logo {
-  font-size: 29px;
-  letter-spacing: 4px;
-  font-weight: 600;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  font-weight: 500;
 }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-family: 'Prompt', sans-serif;
+nav { display: flex; gap: 32px; align-items: center; }
+nav a, .language {
+  color: var(--ink);
+  text-decoration: none;
   font-size: 11px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
-
-nav a:hover { color: var(--muted); }
-
-.lang {
-  border: 1px solid var(--line);
+.language {
+  border: 0;
   background: transparent;
-  padding: 7px 12px;
   cursor: pointer;
-  font-family: 'Prompt', sans-serif;
-  font-size: 11px;
+  font-family: inherit;
 }
-
 .hero {
-  max-width: 1440px;
-  margin: auto;
-  padding: 90px 6% 65px;
+  padding: 105px 7% 75px;
+  text-align: center;
 }
-
 .eyebrow {
-  font-family: 'Prompt', sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
   color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
-
-.hero h1 {
-  font-size: clamp(48px, 8vw, 100px);
-  line-height: .95;
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
   font-weight: 400;
-  margin: 24px 0;
-  letter-spacing: -2px;
+  line-height: 1;
+  margin: 25px 0;
 }
-
 .hero p {
   color: var(--muted);
-  font-size: 20px;
-  margin-bottom: 42px;
+  font-size: 13px;
+  letter-spacing: 1px;
 }
-
-.hero-image {
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  background: #d5d2c7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.placeholder {
-  text-align: center;
-  color: #777568;
-  font-family: 'Prompt', sans-serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-  padding: 20px;
-}
-
 .section {
-  max-width: 1440px;
-  margin: auto;
-  padding: 95px 6%;
+  padding: 35px 7% 100px;
 }
-
 .section-heading {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: end;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
-
-.section h2 {
-  font-size: 48px;
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
   font-weight: 400;
-  margin: 12px 0 0;
+  margin: 0;
 }
-
-.section-description {
+.section-heading span {
+  font-size: 10px;
+  letter-spacing: 2px;
   color: var(--muted);
-  font-size: 17px;
 }
-
+.feature {
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+.feature img {
+  width: 100%;
+  height: min(68vw, 680px);
+  object-fit: cover;
+  display: block;
+}
+.feature-caption, .art-caption {
+  padding-top: 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 55px 28px;
+  gap: 38px 24px;
 }
-
-.artwork-image {
+.artwork { cursor: pointer; }
+.artwork img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  background: #e5e1d7;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.artwork-image img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  transition: transform .5s;
+  transition: opacity .3s;
 }
-
-.artwork:hover img { transform: scale(1.025); }
-
-.artwork-title {
-  font-size: 25px;
-  margin: 15px 0 5px;
-}
-
-.artwork-meta {
-  font-family: 'Prompt', sans-serif;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
+.artwork:hover img { opacity: .88; }
 .about {
-  background: #eeece5;
+  padding: 90px 15%;
+  text-align: center;
+  border-top: 1px solid var(--line);
 }
-
-.about-inner {
-  max-width: 1440px;
-  margin: auto;
-  padding: 100px 6%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.about h2 {
-  font-size: 58px;
-  font-weight: 400;
-  margin: 15px 0 25px;
-}
-
 .about p {
-  font-family: 'Prompt', sans-serif;
+  max-width: 600px;
+  margin: 25px auto 0;
+  color: var(--muted);
   font-size: 13px;
-  font-weight: 300;
-  line-height: 2.3;
-  color: #716e65;
+  line-height: 2.2;
 }
-
-.about-art {
-  aspect-ratio: 4 / 5;
-  background: #d9d6ca;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-  color: #777568;
-  font-family: 'Prompt', sans-serif;
-  font-size: 11px;
-}
-
 .contact {
+  padding: 65px 7% 90px;
   text-align: center;
-  padding: 110px 6%;
+  border-top: 1px solid var(--line);
 }
-
-.contact h2 {
-  font-size: 58px;
-  font-weight: 400;
-}
-
 .contact p {
   color: var(--muted);
-  font-size: 18px;
-}
-
-.contact a {
-  display: inline-block;
-  border-bottom: 1px solid var(--text);
-  padding: 12px 5px;
-  margin-top: 20px;
-  letter-spacing: 2px;
   font-size: 13px;
 }
-
+.contact a {
+  color: var(--ink);
+  text-decoration: none;
+}
 footer {
+  padding: 24px 7%;
   border-top: 1px solid var(--line);
-  padding: 28px 6%;
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-family: 'Prompt', sans-serif;
   font-size: 10px;
   letter-spacing: 1px;
 }
-
-@media(max-width:700px) {
-  header { padding: 22px 5%; }
-  .logo { font-size: 23px; }
-  nav { gap: 12px; font-size: 9px; }
-  nav .optional { display: none; }
-  .hero { padding: 65px 5% 35px; }
-  .hero-image { aspect-ratio: 4 / 3; }
-  .section { padding: 65px 5%; }
-  .section h2 { font-size: 38px; }
-  .gallery { gap: 30px 12px; }
-  .artwork-title { font-size: 19px; }
-  .about-inner { grid-template-columns: 1fr; gap: 35px; padding: 70px 5%; }
-  .about h2, .contact h2 { font-size: 45px; }
-  footer { padding: 22px 5%; }
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(20, 19, 16, .94);
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  cursor: zoom-out;
 }
-
-[hidden] { display: none !important; }
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+.lightbox.open { display: flex; }
+@media (max-width: 650px) {
+  header { padding: 20px 5%; flex-wrap: wrap; gap: 15px; }
+  .logo { font-size: 27px; }
+  nav { gap: 15px; }
+  nav a, .language { font-size: 9px; }
+  .hero { padding: 75px 6% 50px; }
+  .section { padding: 25px 5% 65px; }
+  .gallery { gap: 25px 13px; }
+  .about { padding: 65px 8%; }
+  footer { padding: 20px 5%; }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <a class="logo" href="#">BURAKOD</a>
-
+  <div class="logo">BURAKOD</div>
   <nav>
     <a href="#works" data-en="WORKS" data-th="ผลงาน">WORKS</a>
     <a href="#about" data-en="ABOUT" data-th="เกี่ยวกับ">ABOUT</a>
-    <a href="#contact" class="optional" data-en="CONTACT" data-th="ติดต่อ">CONTACT</a>
-    <button class="lang" onclick="toggleLanguage()">TH</button>
+    <a href="#contact" data-en="CONTACT" data-th="ติดต่อ">CONTACT</a>
+    <button class="language" onclick="toggleLanguage()">TH / EN</button>
   </nav>
 </header>
 
-<main>
-
 <section class="hero">
-  <div class="eyebrow">ARTIST PORTFOLIO · FINE ART</div>
-
-  <h1 data-en="Between Reality<br>&amp; Imagination."
-      data-th="ระหว่างความจริง<br>และจินตนาการ.">
-    Between Reality<br>&amp; Imagination.
-  </h1>
-
-  <p data-en="A collection of paintings, emotions and imagined worlds."
-     data-th="พื้นที่รวบรวมภาพวาด ความรู้สึก และโลกแห่งจินตนาการ">
-    A collection of paintings, emotions and imagined worlds.
-  </p>
-
-  <div class="hero-image">
-    <div class="placeholder">
-      YOUR FEATURED ARTWORK<br><br>
-      BURAKOD · SELECTED PAINTING
-    </div>
-  </div>
+  <div class="eyebrow" data-en="ARTIST PORTFOLIO" data-th="พื้นที่แสดงผลงานศิลปะ">ARTIST PORTFOLIO</div>
+  <h1 data-en="Between Reality<br>&amp; Imagination." data-th="ระหว่างความจริง<br>และจินตนาการ">Between Reality<br>&amp; Imagination.</h1>
+  <p data-en="A personal collection of art by BURAKOD." data-th="คอลเลกชันผลงานศิลปะจาก BURAKOD">A personal collection of art by BURAKOD.</p>
 </section>
 
 <section class="section" id="works">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">THE COLLECTION</div>
-      <h2 data-en="Selected Works" data-th="ผลงานที่คัดสรร">Selected Works</h2>
-    </div>
-    <div class="section-description">01 — 04</div>
+    <h2 data-en="Selected Works" data-th="ผลงานคัดสรร">Selected Works</h2>
+    <span>01 — 06</span>
+  </div>
+
+  <div class="feature" onclick="openImage('artwork-01.jpg')">
+    <img src="artwork-01.jpg" alt="BURAKOD selected artwork 1">
+    <div class="feature-caption">01 / BURAKOD</div>
   </div>
 
   <div class="gallery">
-
-    <article class="artwork">
-      <div class="artwork-image">
-        <div class="placeholder">ARTWORK 01</div>
-      </div>
-      <div class="artwork-title">An Unspoken Duet</div>
-      <div class="artwork-meta">OIL ON CANVAS · 2026</div>
-    </article>
-
-    <article class="artwork">
-      <div class="artwork-image">
-        <div class="placeholder">ARTWORK 02</div>
-      </div>
-      <div class="artwork-title">Artwork Title</div>
-      <div class="artwork-meta">OIL ON CANVAS · 2026</div>
-    </article>
-
-    <article class="artwork">
-      <div class="artwork-image">
-        <div class="placeholder">ARTWORK 03</div>
-      </div>
-      <div class="artwork-title">Artwork Title</div>
-      <div class="artwork-meta">OIL ON CANVAS</div>
-    </article>
-
-    <article class="artwork">
-      <div class="artwork-image">
-        <div class="placeholder">ARTWORK 04</div>
-      </div>
-      <div class="artwork-title">Artwork Title</div>
-      <div class="artwork-meta">OIL ON CANVAS</div>
-    </article>
-
+    <div class="artwork" onclick="openImage('artwork-02.jpg')">
+      <img src="artwork-02.jpg" alt="BURAKOD artwork 2">
+      <div class="art-caption">02 / BURAKOD</div>
+    </div>
+    <div class="artwork" onclick="openImage('artwork-03.jpg')">
+      <img src="artwork-03.jpg" alt="BURAKOD artwork 3">
+      <div class="art-caption">03 / BURAKOD</div>
+    </div>
+    <div class="artwork" onclick="openImage('artwork-04.jpg')">
+      <img src="artwork-04.jpg" alt="BURAKOD artwork 4">
+      <div class="art-caption">04 / BURAKOD</div>
+    </div>
+    <div class="artwork" onclick="openImage('artwork-05.jpg')">
+      <img src="artwork-05.jpg" alt="BURAKOD artwork 5">
+      <div class="art-caption">05 / BURAKOD</div>
+    </div>
+    <div class="artwork" onclick="openImage('artwork-06.jpg')">
+      <img src="artwork-06.jpg" alt="BURAKOD artwork 6">
+      <div class="art-caption">06 / BURAKOD</div>
+    </div>
   </div>
 </section>
 
 <section class="about" id="about">
-  <div class="about-inner">
-    <div>
-      <div class="eyebrow">A LITTLE ABOUT ME</div>
-      <h2 data-en="About the Artist"
-          data-th="เกี่ยวกับศิลปิน">About the Artist</h2>
-
-      <p data-en="Through painting, I explore emotions, imagination and the quiet stories hidden within ordinary moments. Each artwork is an invitation into a world of my own."
-         data-th="ผ่านงานจิตรกรรม ผมสำรวจความรู้สึก จินตนาการ และเรื่องราวเงียบงันที่ซ่อนอยู่ในช่วงเวลาธรรมดา ผลงานแต่ละชิ้นคือคำเชื้อเชิญให้ก้าวเข้าสู่โลกที่ผมสร้างขึ้น">
-        Through painting, I explore emotions, imagination and the quiet stories hidden within ordinary moments. Each artwork is an invitation into a world of my own.
-      </p>
-    </div>
-
-    <div class="about-art">
-      ARTIST PORTRAIT OR STUDIO PHOTOGRAPH
-    </div>
-  </div>
+  <div class="eyebrow" data-en="THE ARTIST" data-th="เกี่ยวกับศิลปิน">THE ARTIST</div>
+  <h2>BURAKOD</h2>
+  <p data-en="An artist exploring the space between reality and imagination, where emotions, stories and dreams find their way onto the canvas."
+     data-th="ศิลปินผู้สำรวจพื้นที่ระหว่างความจริงและจินตนาการ ที่ซึ่งความรู้สึก เรื่องราว และความฝัน ได้ถ่ายทอดลงบนผืนผ้าใบ">
+    An artist exploring the space between reality and imagination, where emotions, stories and dreams find their way onto the canvas.
+  </p>
 </section>
 
 <section class="contact" id="contact">
-  <div class="eyebrow">GET IN TOUCH</div>
-  <h2 data-en="Let's Connect." data-th="มาทำความรู้จักกัน">Let's Connect.</h2>
-  <p data-en="For artwork inquiries and collaborations."
-     data-th="สำหรับสอบถามผลงานและการร่วมงาน">
-    For artwork inquiries and collaborations.
-  </p>
-  <a href="mailto:your-email@example.com">CONTACT THE ARTIST</a>
+  <div class="eyebrow" data-en="GET IN TOUCH" data-th="ติดต่อ">GET IN TOUCH</div>
+  <h2 data-en="Let's Connect" data-th="พูดคุยกับเรา">Let's Connect</h2>
+  <p data-en="For enquiries and collaborations" data-th="สำหรับการสอบถามและร่วมงาน">For enquiries and collaborations</p>
+  <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
 </section>
 
-</main>
-
 <footer>
-  <span>BURAKOD © 2026</span>
-  <span>ART · EMOTION · IMAGINATION</span>
+  <span>© BURAKOD</span>
+  <span>ART · IMAGINATION · EXPRESSION</span>
 </footer>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+  <img id="lightbox-image" src="" alt="Artwork enlarged">
+</div>
 
 <script>
 let currentLanguage = 'en';
 
 function toggleLanguage() {
   currentLanguage = currentLanguage === 'en' ? 'th' : 'en';
-
+  document.documentElement.lang = currentLanguage;
   document.querySelectorAll('[data-en]').forEach(element => {
     element.innerHTML = element.dataset[currentLanguage];
   });
+}
 
-  document.querySelector('.lang').textContent =
-    currentLanguage === 'en' ? 'TH' : 'EN';
+function openImage(source) {
+  document.getElementById('lightbox-image').src = source;
+  document.getElementById('lightbox').classList.add('open');
+}
 
-  document.documentElement.lang = currentLanguage;
+function closeImage() {
+  document.getElementById('lightbox').classList.remove('open');
 }
 </script>
 
 </body>
 </html>
-
