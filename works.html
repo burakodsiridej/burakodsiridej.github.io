@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Works | BURAKOD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #f8f6f0;
+  --ink: #292821;
+  --muted: #888477;
+  --line: #e7e2d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 300;
+}
+
+header {
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+nav a:hover {
+  opacity: .55;
+}
+
+.language {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.page-intro {
+  padding: 100px 7% 65px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 8vw, 90px);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1;
+}
+
+.intro-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+.gallery {
+  padding: 0 7% 120px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 65px 35px;
+}
+
+.artwork {
+  margin: 0;
+  cursor: pointer;
+}
+
+.artwork img {
+  width: 100%;
+  height: 520px;
+  object-fit: contain;
+  display: block;
+  background: #f0eee8;
+  transition: opacity .3s;
+}
+
+.artwork:hover img {
+  opacity: .88;
+}
+
+.artwork figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.artwork figcaption span:first-child {
+  color: var(--ink);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 24, 21, .94);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 22px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  .page-intro {
+    padding: 75px 6% 45px;
+  }
+
+  .gallery {
+    padding: 0 6% 80px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .artwork img {
+    height: 430px;
+  }
+
+  footer {
+    padding: 25px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BURAKOD</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="works.html">WORKS</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#contact">CONTACT</a>
+    <button class="language" onclick="toggleLanguage()">TH / EN</button>
+  </nav>
+</header>
+
+<section class="page-intro">
+  <div class="eyebrow" data-en="ARTIST PORTFOLIO" data-th="พื้นที่แสดงผลงานศิลปะ">ARTIST PORTFOLIO</div>
+  <h1 data-en="Selected Works." data-th="ผลงานศิลปะ">Selected Works.</h1>
+  <p class="intro-text" data-en="A collection of paintings by BURAKOD." data-th="คอลเลกชันภาพวาดจาก BURAKOD">A collection of paintings by BURAKOD.</p>
+</section>
+
+<section class="gallery">
+  <div class="gallery-grid">
+
+    <figure class="artwork" onclick="openImage('artwork-01.jpg')">
+      <img src="artwork-01.jpg" alt="BURAKOD artwork 01">
+      <figcaption><span>Artwork 01</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+    <figure class="artwork" onclick="openImage('artwork-02.jpg')">
+      <img src="artwork-02.jpg" alt="BURAKOD artwork 02">
+      <figcaption><span>Artwork 02</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+    <figure class="artwork" onclick="openImage('artwork-03.jpg')">
+      <img src="artwork-03.jpg" alt="BURAKOD artwork 03">
+      <figcaption><span>Artwork 03</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+    <figure class="artwork" onclick="openImage('artwork-04.jpg')">
+      <img src="artwork-04.jpg" alt="BURAKOD artwork 04">
+      <figcaption><span>Artwork 04</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+    <figure class="artwork" onclick="openImage('artwork-05.jpg')">
+      <img src="artwork-05.jpg" alt="BURAKOD artwork 05">
+      <figcaption><span>Artwork 05</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+    <figure class="artwork" onclick="openImage('artwork-06.jpg')">
+      <img src="artwork-06.jpg" alt="BURAKOD artwork 06">
+      <figcaption><span>Artwork 06</span><span>BURAKOD</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<footer>
+  <span>© BURAKOD</span>
+  <span>BETWEEN REALITY & IMAGINATION</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+  <img id="lightbox-image" src="" alt="Artwork enlarged">
+</div>
+
+<script>
+function openImage(src) {
+  document.getElementById('lightbox-image').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+
+function closeImage() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+function toggleLanguage() {
+  const current = document.documentElement.lang;
+  const next = current === 'en' ? 'th' : 'en';
+  document.documentElement.lang = next;
+
+  document.querySelectorAll('[data-en]').forEach(element => {
+    element.innerHTML = element.dataset[next];
+  });
+}
+</script>
+
+</body>
+</html>
